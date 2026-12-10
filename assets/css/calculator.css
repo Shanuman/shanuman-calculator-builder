@@ -1,0 +1,138 @@
+.ucb-calculator {
+    width: 100%;
+    max-width: var(--ucb-max-width, 720px);
+    background: var(--ucb-bg, #ffffff);
+    border: 1px solid #e5dfd5;
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 16px rgba(15, 51, 75, 0.06);
+    color: var(--ucb-heading, #0f334b);
+    font-family: inherit;
+    box-sizing: border-box;
+    margin: 16px 0;
+}
+
+.ucb-table {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ucb-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #efeae1;
+    box-sizing: border-box;
+}
+
+.ucb-row:last-child {
+    border-bottom: none;
+}
+
+.ucb-row.ucb-heading {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--ucb-heading, #0f334b);
+    padding: 12px 0 8px;
+    margin-top: 4px;
+    border-bottom: 2px solid var(--ucb-accent, #2b6d9a);
+}
+
+.ucb-col-label {
+    flex: 1.4 1 220px;
+    font-weight: 500;
+    color: var(--ucb-heading, #0f334b);
+}
+
+.ucb-col-field {
+    flex: 1 1 180px;
+    min-width: 140px;
+}
+
+.ucb-unit {
+    opacity: 0.75;
+    font-size: 0.9em;
+}
+
+.ucb-col-label a {
+    color: var(--ucb-accent, #2b6d9a);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.ucb-col-label a:hover {
+    text-decoration: underline;
+}
+
+.ucb-input,
+.ucb-output {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d9e6f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--ucb-heading, #0f334b);
+    font-family: inherit;
+    font-size: 0.95em;
+    box-sizing: border-box;
+}
+
+.ucb-input:focus {
+    outline: none;
+    border-color: var(--ucb-accent, #2b6d9a);
+    box-shadow: 0 0 0 3px rgba(43, 109, 154, 0.15);
+}
+
+.ucb-output {
+    background: #f2f7fa;
+    font-weight: 700;
+    cursor: default;
+}
+
+.ucb-actions {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: none;
+}
+
+.ucb-btn {
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ucb-btn-primary {
+    background: var(--ucb-accent, #2b6d9a);
+    color: #ffffff;
+}
+
+.ucb-btn-primary:hover {
+    opacity: 0.9;
+}
+
+.ucb-btn-secondary {
+    background: transparent;
+    color: var(--ucb-heading, #0f334b);
+    border-color: #cbd5e1;
+}
+
+.ucb-btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 600px) {
+    .ucb-calculator {
+        padding: 16px;
+    }
+}
