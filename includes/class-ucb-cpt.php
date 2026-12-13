@@ -118,8 +118,8 @@ class UCB_CPT {
             ),
             'style' => array(
                 'bg_color'       => '#ffffff',
-                'accent_color'   => '#2b6d9a',
-                'heading_color'  => '#0f334b',
+                'accent_color'   => '#0f766e',
+                'heading_color'  => '#115e59',
                 'max_width'      => '720',
                 'max_width_unit' => 'px',
             ),
@@ -461,8 +461,8 @@ class UCB_CPT {
             ),
             'style'           => array(
                 'bg_color'       => sanitize_hex_color(wp_unslash($_POST['ucb_bg_color'] ?? '#ffffff')) ?: '#ffffff',
-                'heading_color'  => sanitize_hex_color(wp_unslash($_POST['ucb_heading_color'] ?? '#0f334b')) ?: '#0f334b',
-                'accent_color'   => sanitize_hex_color(wp_unslash($_POST['ucb_accent_color'] ?? '#2b6d9a')) ?: '#2b6d9a',
+                'heading_color'  => sanitize_hex_color(wp_unslash($_POST['ucb_heading_color'] ?? '#115e59')) ?: '#115e59',
+                'accent_color'   => sanitize_hex_color(wp_unslash($_POST['ucb_accent_color'] ?? '#0f766e')) ?: '#0f766e',
                 'max_width'      => (string) $max_width,
                 'max_width_unit' => $width_unit,
             ),

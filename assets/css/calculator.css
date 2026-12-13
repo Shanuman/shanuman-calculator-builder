@@ -6,7 +6,7 @@
     border-radius: 10px;
     padding: 24px 28px;
     box-shadow: 0 4px 16px rgba(15, 51, 75, 0.06);
-    color: var(--ucb-heading, #0f334b);
+    color: var(--ucb-heading, #115e59);
     font-family: inherit;
     box-sizing: border-box;
     margin: 16px 0;
@@ -18,7 +18,7 @@
     font-size: 1.3em;
     font-weight: 700;
     line-height: 1.25;
-    color: var(--ucb-heading, #0f334b);
+    color: var(--ucb-heading, #115e59);
 }
 
 .ucb-table {
@@ -46,16 +46,16 @@
 .ucb-row.ucb-heading {
     font-weight: 700;
     font-size: 1.05em;
-    color: var(--ucb-heading, #0f334b);
+    color: var(--ucb-heading, #115e59);
     padding: 12px 0 8px;
     margin-top: 4px;
-    border-bottom: 2px solid var(--ucb-accent, #2b6d9a);
+    border-bottom: 2px solid var(--ucb-accent, #0f766e);
 }
 
 .ucb-col-label {
     flex: 1.4 1 220px;
     font-weight: 500;
-    color: var(--ucb-heading, #0f334b);
+    color: var(--ucb-heading, #115e59);
 }
 
 .ucb-col-field {
@@ -69,7 +69,7 @@
 }
 
 .ucb-col-label a {
-    color: var(--ucb-accent, #2b6d9a);
+    color: var(--ucb-accent, #0f766e);
     text-decoration: none;
     font-weight: 600;
 }
@@ -85,7 +85,7 @@
     border: 1px solid #d9e6f0;
     border-radius: 6px;
     background: #ffffff;
-    color: var(--ucb-heading, #0f334b);
+    color: var(--ucb-heading, #115e59);
     font-family: inherit;
     font-size: 0.95em;
     box-sizing: border-box;
@@ -93,7 +93,7 @@
 
 .ucb-input:focus {
     outline: none;
-    border-color: var(--ucb-accent, #2b6d9a);
+    border-color: var(--ucb-accent, #0f766e);
     box-shadow: 0 0 0 3px rgba(43, 109, 154, 0.15);
 }
 
@@ -126,10 +126,10 @@
 }
 
 .ucb-calculator .ucb-btn.ucb-btn-primary {
-    background: var(--ucb-btn-bg, var(--ucb-accent, #2b6d9a)) !important;
-    background-color: var(--ucb-btn-bg, var(--ucb-accent, #2b6d9a)) !important;
+    background: var(--ucb-btn-bg, var(--ucb-accent, #0f766e)) !important;
+    background-color: var(--ucb-btn-bg, var(--ucb-accent, #0f766e)) !important;
     color: var(--ucb-btn-text, #ffffff) !important;
-    border-color: var(--ucb-btn-bg, var(--ucb-accent, #2b6d9a)) !important;
+    border-color: var(--ucb-btn-bg, var(--ucb-accent, #0f766e)) !important;
 }
 
 .ucb-calculator .ucb-btn.ucb-btn-primary:hover {
@@ -139,7 +139,7 @@
 .ucb-calculator .ucb-btn.ucb-btn-secondary {
     background: var(--ucb-reset-bg, #f1f5f9) !important;
     background-color: var(--ucb-reset-bg, #f1f5f9) !important;
-    color: var(--ucb-reset-text, var(--ucb-heading, #0f334b)) !important;
+    color: var(--ucb-reset-text, var(--ucb-heading, #115e59)) !important;
     border-color: #cbd5e1 !important;
 }
 

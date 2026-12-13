@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Shanuman Calculator Builder — WP Admin UI (Shanuman Labs Sub-Brand: Steel Teal)
-   Accent: #2b6d9a | Deep Slate: #0f334b | Soft Tint: #f2f7fa | Border: #e5dfd5
+   Shanuman Calculator Builder — WP Admin UI (Shanuman Labs Sub-Brand: Deep Teal)
+   Accent: #0f766e | Deep Teal Ink: #115e59 | Soft Tint: #f0fdfa | Border: #e5dfd5
    ========================================================================== */
 
 :root {
-    --ucb-admin-accent: #2b6d9a;
-    --ucb-admin-accent-dark: #1d5278;
-    --ucb-admin-ink: #0f334b;
+    --ucb-admin-accent: #0f766e;
+    --ucb-admin-accent-dark: #115e59;
+    --ucb-admin-ink: #115e59;
     --ucb-admin-slate: #334155;
     --ucb-admin-muted: #64748b;
     --ucb-admin-border: #e5dfd5;
-    --ucb-admin-tint: #f2f7fa;
+    --ucb-admin-tint: #f0fdfa;
     --ucb-admin-surface: #faf7f2;
 }
 
