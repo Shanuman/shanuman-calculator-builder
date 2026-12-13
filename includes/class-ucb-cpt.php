@@ -49,11 +49,21 @@ class UCB_CPT {
             return;
         }
 
+        $css_ver = file_exists(UCB_PATH . 'assets/css/admin-builder.css') ? (string) filemtime(UCB_PATH . 'assets/css/admin-builder.css') : UCB_VERSION;
+        $js_ver  = file_exists(UCB_PATH . 'assets/js/admin-builder.js') ? (string) filemtime(UCB_PATH . 'assets/js/admin-builder.js') : UCB_VERSION;
+
+        wp_enqueue_style(
+            'ucb-admin-builder',
+            UCB_URL . 'assets/css/admin-builder.css',
+            array(),
+            $css_ver
+        );
+
         wp_enqueue_script(
             'ucb-admin-builder',
             UCB_URL . 'assets/js/admin-builder.js',
             array(),
-            UCB_VERSION,
+            $js_ver,
             true
         );
     }
@@ -69,9 +79,21 @@ class UCB_CPT {
         return $new;
     }
 
+    public static function get_shortcode_string($post_id, $show_title = null) {
+        $post_id = intval($post_id);
+        if ($show_title === null) {
+            $config     = self::get_config($post_id);
+            $show_title = !empty($config['controls']['show_title']);
+        }
+        return $show_title
+            ? '[shanuman_calculator id="' . $post_id . '" show_title="true"]'
+            : '[shanuman_calculator id="' . $post_id . '"]';
+    }
+
     public static function render_shortcode_column($column, $post_id) {
         if ($column === 'ucb_shortcode') {
-            echo '<code>[shanuman_calculator id="' . esc_attr($post_id) . '"]</code>';
+            $code = self::get_shortcode_string($post_id);
+            echo '<code class="ucb-shortcode-chip" style="cursor:pointer;" title="Click to copy shortcode" onclick="if(navigator.clipboard){navigator.clipboard.writeText(this.dataset.code);var el=this;var orig=el.textContent;el.textContent=\'Copied!\';setTimeout(function(){el.textContent=orig;},1300);}" data-code="' . esc_attr($code) . '">' . esc_html($code) . '</code>';
         }
     }
 
@@ -88,6 +110,7 @@ class UCB_CPT {
                 array('type' => 'output', 'key' => 'volume', 'label' => 'Volume (litres)', 'formula' => '(length * width * height) / 1000', 'url' => '', 'decimals' => 2),
             ),
             'controls' => array(
+                'show_title'   => false,
                 'show_reset'   => false,
                 'reset_label'  => 'Reset',
                 'show_update'  => false,
@@ -144,8 +167,11 @@ class UCB_CPT {
             echo '<p>' . esc_html__('Save or publish this calculator to generate its shortcode.', 'shanuman-calculator-builder') . '</p>';
             return;
         }
+        $code = self::get_shortcode_string($post->ID);
         echo '<p>' . esc_html__('Copy and paste this shortcode into any page, post, or Divi module:', 'shanuman-calculator-builder') . '</p>';
-        echo '<input type="text" readonly class="widefat" value="' . esc_attr('[shanuman_calculator id="' . $post->ID . '"]') . '" onclick="this.select();">';
+        echo '<input type="text" id="ucb-embed-shortcode-input" readonly class="widefat" data-post-id="' . (int) $post->ID . '" value="' . esc_attr($code) . '" onclick="this.select();">';
+        echo '<p style="margin-top:8px;"><button type="button" id="ucb-copy-shortcode-btn" class="button button-secondary" style="width:100%;">' . esc_html__('Copy Shortcode', 'shanuman-calculator-builder') . '</button></p>';
+        echo '<p class="description" style="margin-top:6px;">' . esc_html__('Updates automatically when you toggle "Show Calculator Title" under Buttons & Controls.', 'shanuman-calculator-builder') . '</p>';
     }
 
     public static function render_builder_meta_box($post) {
@@ -153,20 +179,23 @@ class UCB_CPT {
         $config   = self::get_config($post->ID);
         $controls = $config['controls'];
         $style    = $config['style'];
+        $ver_text = defined('UCB_PRO_VERSION') ? 'Core v' . UCB_VERSION . ' + Pro Active' : 'Core v' . UCB_VERSION;
         ?>
-        <style>
-            .ucb-section { margin-bottom: 24px; }
-            .ucb-section h3 { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid #dcdcde; }
-            .ucb-table th { text-align: left; }
-            .ucb-table input[type="text"], .ucb-table input[type="url"], .ucb-table input[type="number"] { width: 100%; }
-            .ucb-heading-row td { background: #f0f6fc !important; }
-            .ucb-style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-            .ucb-style-grid label { display: block; font-weight: 600; margin-bottom: 4px; }
-            .ucb-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-            .ucb-control-card { background: #f8f9fa; border: 1px solid #dcdcde; border-radius: 6px; padding: 12px; }
-        </style>
+        <div class="ucb-admin-header" style="margin-top: 0;">
+            <div class="ucb-admin-header-brand">
+                <span class="ucb-admin-header-icon dashicons dashicons-calculator" aria-hidden="true"></span>
+                <div>
+                    <h2><?php esc_html_e('Shanuman Calculator Builder', 'shanuman-calculator-builder'); ?></h2>
+                    <p><?php esc_html_e('Configure inputs, formulas, section headings, controls, and theme styling—zero jQuery.', 'shanuman-calculator-builder'); ?></p>
+                </div>
+            </div>
+            <span class="ucb-version-pill">
+                <span class="ucb-version-dot"></span>
+                <?php echo esc_html($ver_text); ?>
+            </span>
+        </div>
 
-        <div class="ucb-section">
+        <div class="ucb-section-card">
             <h3><?php esc_html_e('1. Input Fields & Section Headings', 'shanuman-calculator-builder'); ?></h3>
             <p>
                 <label><strong><?php esc_html_e('Top Inputs Heading:', 'shanuman-calculator-builder'); ?></strong></label><br>
@@ -210,15 +239,15 @@ class UCB_CPT {
                     <?php endforeach; ?>
                 </tbody>
             </table>
-            <p>
+            <div class="ucb-btn-row">
                 <button type="button" class="button ucb-add-input">+ Add Input Field</button>
                 <button type="button" class="button ucb-add-input-heading">+ Add Section Heading</button>
-            </p>
+            </div>
         </div>
 
-        <div class="ucb-section">
+        <div class="ucb-section-card">
             <h3><?php esc_html_e('2. Formulas, Output Rows & Section Headings', 'shanuman-calculator-builder'); ?></h3>
-            <p class="description"><?php esc_html_e('Reference any Input Key or earlier Output Key. Supported: + - * / ^ ( ) and round(), ceil(), floor(), min(), max(), abs().', 'shanuman-calculator-builder'); ?></p>
+            <p class="description"><?php esc_html_e('Reference any Input Key or earlier Output Key. Supported: + - * / ^ ( ) and round(), ceil(), floor(), min(), max(), abs(), pow(), sqrt().', 'shanuman-calculator-builder'); ?></p>
             <p>
                 <label><strong><?php esc_html_e('Top Outputs Heading:', 'shanuman-calculator-builder'); ?></strong></label><br>
                 <input type="text" name="ucb_outputs_heading" value="<?php echo esc_attr($config['outputs_heading']); ?>" class="regular-text">
@@ -264,14 +293,23 @@ class UCB_CPT {
                     <?php endforeach; ?>
                 </tbody>
             </table>
-            <p>
+            <div class="ucb-btn-row">
                 <button type="button" class="button ucb-add-output">+ Add Output Row</button>
                 <button type="button" class="button ucb-add-output-heading">+ Add Section Heading</button>
-            </p>
+            </div>
         </div>
 
-        <div class="ucb-section">
+        <div class="ucb-section-card">
             <h3><?php esc_html_e('3. Buttons & Controls', 'shanuman-calculator-builder'); ?></h3>
+            <div class="ucb-control-card" style="margin-bottom:14px;">
+                <label for="ucb_show_title">
+                    <input type="checkbox" id="ucb_show_title" name="ucb_show_title" value="1" <?php checked(!empty($controls['show_title'])); ?>>
+                    <strong><?php esc_html_e('Show Calculator Title', 'shanuman-calculator-builder'); ?></strong>
+                </label>
+                <p class="description" style="margin:6px 0 0;">
+                    <?php esc_html_e('Displays the calculator title above the form and includes show_title="true" in the copyable shortcode.', 'shanuman-calculator-builder'); ?>
+                </p>
+            </div>
             <div class="ucb-controls-grid">
                 <div class="ucb-control-card">
                     <label>
@@ -296,22 +334,22 @@ class UCB_CPT {
             </div>
         </div>
 
-        <div class="ucb-section">
+        <div class="ucb-section-card">
             <h3><?php esc_html_e('4. Styling', 'shanuman-calculator-builder'); ?></h3>
             <div class="ucb-style-grid">
-                <div>
+                <div class="ucb-style-tile">
                     <label for="ucb_bg_color">Card Background</label>
                     <input type="color" id="ucb_bg_color" name="ucb_bg_color" value="<?php echo esc_attr($style['bg_color']); ?>">
                 </div>
-                <div>
-                    <label for="ucb_heading_color">Heading & Label Color</label>
+                <div class="ucb-style-tile">
+                    <label for="ucb_heading_color">Heading &amp; Label Color</label>
                     <input type="color" id="ucb_heading_color" name="ucb_heading_color" value="<?php echo esc_attr($style['heading_color']); ?>">
                 </div>
-                <div>
-                    <label for="ucb_accent_color">Accent & Link Color</label>
+                <div class="ucb-style-tile">
+                    <label for="ucb_accent_color">Accent &amp; Link Color</label>
                     <input type="color" id="ucb_accent_color" name="ucb_accent_color" value="<?php echo esc_attr($style['accent_color']); ?>">
                 </div>
-                <div>
+                <div class="ucb-style-tile">
                     <label for="ucb_max_width">Max Width</label>
                     <div style="display:flex;gap:6px;align-items:center;">
                         <input type="number" id="ucb_max_width" name="ucb_max_width" min="10" max="2000" value="<?php echo esc_attr($style['max_width']); ?>" class="small-text" style="width:80px;">
@@ -340,11 +378,11 @@ class UCB_CPT {
 
         $inputs = array();
         if (!empty($_POST['ucb_in_label']) && is_array($_POST['ucb_in_label'])) {
-            $types    = wp_unslash($_POST['ucb_in_type'] ?? array());
-            $keys     = wp_unslash($_POST['ucb_in_key'] ?? array());
-            $labels   = wp_unslash($_POST['ucb_in_label']);
-            $units    = wp_unslash($_POST['ucb_in_unit'] ?? array());
-            $defaults = wp_unslash($_POST['ucb_in_default'] ?? array());
+            $types    = isset($_POST['ucb_in_type']) && is_array($_POST['ucb_in_type']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_in_type'])) : array();
+            $keys     = isset($_POST['ucb_in_key']) && is_array($_POST['ucb_in_key']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_in_key'])) : array();
+            $labels   = array_map('sanitize_text_field', wp_unslash($_POST['ucb_in_label']));
+            $units    = isset($_POST['ucb_in_unit']) && is_array($_POST['ucb_in_unit']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_in_unit'])) : array();
+            $defaults = isset($_POST['ucb_in_default']) && is_array($_POST['ucb_in_default']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_in_default'])) : array();
 
             foreach ($labels as $i => $raw_label) {
                 $type  = (($types[$i] ?? 'field') === 'heading') ? 'heading' : 'field';
@@ -370,12 +408,12 @@ class UCB_CPT {
 
         $outputs = array();
         if (!empty($_POST['ucb_out_label']) && is_array($_POST['ucb_out_label'])) {
-            $types    = wp_unslash($_POST['ucb_out_type'] ?? array());
-            $keys     = wp_unslash($_POST['ucb_out_key'] ?? array());
-            $labels   = wp_unslash($_POST['ucb_out_label']);
-            $formulas = wp_unslash($_POST['ucb_out_formula'] ?? array());
-            $urls     = wp_unslash($_POST['ucb_out_url'] ?? array());
-            $decimals = wp_unslash($_POST['ucb_out_decimals'] ?? array());
+            $types    = isset($_POST['ucb_out_type']) && is_array($_POST['ucb_out_type']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_out_type'])) : array();
+            $keys     = isset($_POST['ucb_out_key']) && is_array($_POST['ucb_out_key']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_out_key'])) : array();
+            $labels   = array_map('sanitize_text_field', wp_unslash($_POST['ucb_out_label']));
+            $formulas = isset($_POST['ucb_out_formula']) && is_array($_POST['ucb_out_formula']) ? array_map('sanitize_text_field', wp_unslash($_POST['ucb_out_formula'])) : array();
+            $urls     = isset($_POST['ucb_out_url']) && is_array($_POST['ucb_out_url']) ? array_map('esc_url_raw', wp_unslash($_POST['ucb_out_url'])) : array();
+            $decimals = isset($_POST['ucb_out_decimals']) && is_array($_POST['ucb_out_decimals']) ? array_map('intval', wp_unslash($_POST['ucb_out_decimals'])) : array();
 
             foreach ($labels as $i => $raw_label) {
                 $type  = (($types[$i] ?? 'output') === 'heading') ? 'heading' : 'output';
@@ -401,7 +439,7 @@ class UCB_CPT {
             }
         }
 
-        $width_unit = (wp_unslash($_POST['ucb_max_width_unit'] ?? 'px') === '%') ? '%' : 'px';
+        $width_unit = (sanitize_text_field(wp_unslash($_POST['ucb_max_width_unit'] ?? 'px')) === '%') ? '%' : 'px';
         $max_width  = intval($_POST['ucb_max_width'] ?? 720);
         if ($width_unit === '%') {
             $max_width = max(10, min(100, $max_width));
@@ -415,6 +453,7 @@ class UCB_CPT {
             'inputs'          => $inputs,
             'outputs'         => $outputs,
             'controls'        => array(
+                'show_title'   => !empty($_POST['ucb_show_title']),
                 'show_update'  => !empty($_POST['ucb_show_update']),
                 'update_label' => sanitize_text_field(wp_unslash($_POST['ucb_update_label'] ?? 'Calculate')) ?: 'Calculate',
                 'show_reset'   => !empty($_POST['ucb_show_reset']),

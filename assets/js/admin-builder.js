@@ -84,5 +84,46 @@
                 tbody.appendChild(tr);
             });
         }
+
+        // Live-sync Embed Shortcode input when "Show Calculator Title" is toggled
+        var showTitleCb    = document.getElementById('ucb_show_title');
+        var shortcodeInput = document.getElementById('ucb-embed-shortcode-input');
+        var copyBtn        = document.getElementById('ucb-copy-shortcode-btn');
+
+        function syncShortcodeValue() {
+            if (!shortcodeInput) return;
+            var postId = shortcodeInput.getAttribute('data-post-id');
+            if (!postId) return;
+            var includeTitle = showTitleCb && showTitleCb.checked;
+            shortcodeInput.value = includeTitle
+                ? '[shanuman_calculator id="' + postId + '" show_title="true"]'
+                : '[shanuman_calculator id="' + postId + '"]';
+        }
+
+        if (showTitleCb && shortcodeInput) {
+            showTitleCb.addEventListener('change', syncShortcodeValue);
+            syncShortcodeValue();
+        }
+
+        if (copyBtn && shortcodeInput) {
+            copyBtn.addEventListener('click', function () {
+                shortcodeInput.select();
+                var text = shortcodeInput.value;
+                var orig = copyBtn.textContent;
+                var showCopied = function () {
+                    copyBtn.textContent = 'Copied!';
+                    setTimeout(function () { copyBtn.textContent = orig; }, 1300);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(showCopied, function () {
+                        document.execCommand('copy');
+                        showCopied();
+                    });
+                } else {
+                    document.execCommand('copy');
+                    showCopied();
+                }
+            });
+        }
     });
 })();

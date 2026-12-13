@@ -12,6 +12,15 @@
     margin: 16px 0;
 }
 
+.ucb-title {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ucb-heading, #0f334b);
+}
+
 .ucb-table {
     width: 100%;
     display: flex;
@@ -96,39 +105,46 @@
 
 .ucb-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 10px;
     padding: 10px 0;
     border-bottom: none;
 }
 
-.ucb-btn {
-    padding: 9px 18px;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 0.95em;
-    font-weight: 600;
+.ucb-calculator .ucb-btn {
+    padding: 9px 18px !important;
+    border-radius: 6px !important;
+    font-family: inherit !important;
+    font-size: 0.95em !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
     cursor: pointer;
-    border: 1px solid transparent;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    text-transform: none !important;
     transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.ucb-btn-primary {
-    background: var(--ucb-accent, #2b6d9a);
-    color: #ffffff;
+.ucb-calculator .ucb-btn.ucb-btn-primary {
+    background: var(--ucb-btn-bg, var(--ucb-accent, #2b6d9a)) !important;
+    background-color: var(--ucb-btn-bg, var(--ucb-accent, #2b6d9a)) !important;
+    color: var(--ucb-btn-text, #ffffff) !important;
+    border-color: var(--ucb-btn-bg, var(--ucb-accent, #2b6d9a)) !important;
 }
 
-.ucb-btn-primary:hover {
+.ucb-calculator .ucb-btn.ucb-btn-primary:hover {
     opacity: 0.9;
 }
 
-.ucb-btn-secondary {
-    background: transparent;
-    color: var(--ucb-heading, #0f334b);
-    border-color: #cbd5e1;
+.ucb-calculator .ucb-btn.ucb-btn-secondary {
+    background: var(--ucb-reset-bg, #f1f5f9) !important;
+    background-color: var(--ucb-reset-bg, #f1f5f9) !important;
+    color: var(--ucb-reset-text, var(--ucb-heading, #0f334b)) !important;
+    border-color: #cbd5e1 !important;
 }
 
-.ucb-btn-secondary:hover {
-    background: #f1f5f9;
+.ucb-calculator .ucb-btn.ucb-btn-secondary:hover {
+    opacity: 0.88;
 }
 
 @media (max-width: 600px) {

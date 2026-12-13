@@ -13,7 +13,8 @@ class UCB_Shortcode {
 
     public static function render($atts) {
         $atts = shortcode_atts(array(
-            'id' => 0,
+            'id'         => 0,
+            'show_title' => '',
         ), $atts, 'shanuman_calculator');
 
         $post_id = intval($atts['id']);
@@ -27,6 +28,12 @@ class UCB_Shortcode {
         $config   = apply_filters('ucb_calculator_config', UCB_CPT::get_config($post_id), $post_id);
         $style    = $config['style'];
         $controls = $config['controls'];
+
+        if ($atts['show_title'] !== '') {
+            $show_title = filter_var($atts['show_title'], FILTER_VALIDATE_BOOLEAN);
+        } else {
+            $show_title = !empty($controls['show_title']);
+        }
         $unit     = (isset($style['max_width_unit']) && $style['max_width_unit'] === '%') ? '%' : 'px';
 
         $css_vars = sprintf(
@@ -37,11 +44,26 @@ class UCB_Shortcode {
             esc_attr($style['max_width']),
             esc_attr($unit)
         );
+        if (!empty($style['btn_bg_color'])) {
+            $css_vars .= '--ucb-btn-bg:' . esc_attr($style['btn_bg_color']) . ';';
+        }
+        if (!empty($style['btn_text_color'])) {
+            $css_vars .= '--ucb-btn-text:' . esc_attr($style['btn_text_color']) . ';';
+        }
+        if (!empty($style['reset_bg_color'])) {
+            $css_vars .= '--ucb-reset-bg:' . esc_attr($style['reset_bg_color']) . ';';
+        }
+        if (!empty($style['reset_text_color'])) {
+            $css_vars .= '--ucb-reset-text:' . esc_attr($style['reset_text_color']) . ';';
+        }
 
         ob_start();
         do_action('ucb_before_calculator', $post_id, $config);
         ?>
         <div class="ucb-calculator" data-ucb-id="<?php echo esc_attr($post_id); ?>" style="<?php echo esc_attr($css_vars); ?>">
+            <?php if ($show_title) : ?>
+                <h3 class="ucb-title"><?php echo esc_html(get_the_title($post_id)); ?></h3>
+            <?php endif; ?>
             <div class="ucb-table">
                 <?php if (!empty($config['inputs_heading'])) : ?>
                     <div class="ucb-row ucb-heading"><?php echo esc_html($config['inputs_heading']); ?></div>
@@ -59,13 +81,25 @@ class UCB_Shortcode {
                             <?php endif; ?>
                         </div>
                         <div class="ucb-col ucb-col-field">
+                            <?php
+                            $is_currency_input = (bool) preg_match(
+                                '/\$|\b(?:dollar|dollars|aud|usd|nzd|cad|sgd|hkd)\b/i',
+                                (string) ($input['unit'] ?? '') . ' ' . (string) ($input['label'] ?? '')
+                            );
+                            $display_default = (string) $input['default'];
+                            if ($is_currency_input && is_numeric($display_default)) {
+                                $def_parts = explode('.', $display_default, 2);
+                                $fmt_int   = number_format((float) $def_parts[0], 0, '.', ',');
+                                $display_default = isset($def_parts[1]) ? $fmt_int . '.' . $def_parts[1] : $fmt_int;
+                            }
+                            ?>
                             <input
-                                type="number"
-                                step="any"
+                                type="<?php echo $is_currency_input ? 'text' : 'number'; ?>"
+                                <?php echo $is_currency_input ? 'inputmode="decimal" data-ucb-currency="1"' : 'step="any"'; ?>
                                 class="ucb-input"
                                 data-ucb-key="<?php echo esc_attr($input['key']); ?>"
                                 data-ucb-default="<?php echo esc_attr($input['default']); ?>"
-                                value="<?php echo esc_attr($input['default']); ?>"
+                                value="<?php echo esc_attr($display_default); ?>"
                             >
                         </div>
                     </div>

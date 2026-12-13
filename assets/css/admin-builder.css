@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Shanuman Calculator Builder — WP Admin UI (Shanuman Labs Sub-Brand: Steel Teal)
+   Accent: #2b6d9a | Deep Slate: #0f334b | Soft Tint: #f2f7fa | Border: #e5dfd5
+   ========================================================================== */
+
+:root {
+    --ucb-admin-accent: #2b6d9a;
+    --ucb-admin-accent-dark: #1d5278;
+    --ucb-admin-ink: #0f334b;
+    --ucb-admin-slate: #334155;
+    --ucb-admin-muted: #64748b;
+    --ucb-admin-border: #e5dfd5;
+    --ucb-admin-tint: #f2f7fa;
+    --ucb-admin-surface: #faf7f2;
+}
+
+/* Shared Clean White Header Banner (no top accent border — matches Visual Annotation) */
+.ucb-admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid var(--ucb-admin-border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.ucb-admin-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ucb-admin-header-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--ucb-admin-tint);
+    border: 1px solid #d0e3f0;
+    color: var(--ucb-admin-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.ucb-admin-header h2 {
+    margin: 0 0 3px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em;
+    color: var(--ucb-admin-ink) !important;
+}
+
+.ucb-admin-header p {
+    margin: 0 !important;
+    font-size: 13px;
+    color: var(--ucb-admin-muted);
+}
+
+.ucb-version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ucb-admin-tint);
+    border: 1px solid #d0e3f0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ucb-admin-ink);
+}
+
+.ucb-version-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ucb-admin-accent);
+    display: inline-block;
+}
+
+/* Edit Screen: Strip clunky outer metabox chrome so individual cards shine */
+body.post-type-ucb_calculator #ucb_builder_box {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.post-type-ucb_calculator #ucb_builder_box .postbox-header {
+    display: none !important;
+}
+
+body.post-type-ucb_calculator #ucb_builder_box .inside {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Side Metaboxes (Embed Shortcode & Publish) — Steel Teal Top Border */
+body.post-type-ucb_calculator #ucb_shortcode_box,
+body.post-type-ucb_calculator #submitdiv {
+    background: #ffffff;
+    border: 1px solid var(--ucb-admin-border);
+    border-top: 3px solid var(--ucb-admin-accent);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+body.post-type-ucb_calculator #ucb_shortcode_box .postbox-header,
+body.post-type-ucb_calculator #submitdiv .postbox-header {
+    border-bottom: 1px solid #efeae1;
+    background: #ffffff;
+}
+
+body.post-type-ucb_calculator #ucb_shortcode_box h2,
+body.post-type-ucb_calculator #submitdiv h2 {
+    font-weight: 600 !important;
+    color: var(--ucb-admin-ink) !important;
+}
+
+/* Individual Section Cards on Edit Calculator Screen */
+.ucb-section-card {
+    background: #ffffff;
+    border: 1px solid var(--ucb-admin-border);
+    border-top: 3px solid var(--ucb-admin-accent);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+}
+
+.ucb-section-card h3 {
+    margin: 0 0 12px !important;
+    padding: 0 0 10px !important;
+    border-bottom: 1px solid #efeae1;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    color: var(--ucb-admin-ink) !important;
+}
+
+.ucb-section-card .description {
+    color: var(--ucb-admin-muted);
+    font-size: 12.5px;
+    margin: 0 0 12px;
+}
+
+.ucb-table {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.ucb-table thead th {
+    background: var(--ucb-admin-tint) !important;
+    color: var(--ucb-admin-ink) !important;
+    font-weight: 600 !important;
+    font-size: 12.5px;
+    border-bottom: 1px solid #d0e3f0 !important;
+    text-align: left;
+}
+
+.ucb-table input[type="text"],
+.ucb-table input[type="url"],
+.ucb-table input[type="number"] {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: var(--ucb-admin-ink);
+}
+
+.ucb-table input:focus {
+    border-color: var(--ucb-admin-accent) !important;
+    box-shadow: 0 0 0 2px rgba(43, 109, 154, 0.16) !important;
+    outline: none !important;
+}
+
+.ucb-heading-row td {
+    background: var(--ucb-admin-tint) !important;
+}
+
+.ucb-btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0 0;
+}
+
+.ucb-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.ucb-control-card {
+    background: var(--ucb-admin-surface);
+    border: 1px solid var(--ucb-admin-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.ucb-style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.ucb-style-tile {
+    background: var(--ucb-admin-surface);
+    border: 1px solid var(--ucb-admin-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.ucb-style-tile label {
+    display: block;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--ucb-admin-ink);
+    margin-bottom: 6px;
+}
+
+/* Primary Action Buttons on Edit Calculator Screen */
+body.post-php.post-type-ucb_calculator .button-primary,
+body.post-new-php.post-type-ucb_calculator .button-primary,
+body.post-php.post-type-ucb_calculator .page-title-action,
+body.post-new-php.post-type-ucb_calculator .page-title-action {
+    background: var(--ucb-admin-accent) !important;
+    border-color: var(--ucb-admin-accent) !important;
+    color: #ffffff !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+body.post-php.post-type-ucb_calculator .button-primary:hover,
+body.post-new-php.post-type-ucb_calculator .button-primary:hover,
+body.post-php.post-type-ucb_calculator .page-title-action:hover,
+body.post-new-php.post-type-ucb_calculator .page-title-action:hover {
+    background: var(--ucb-admin-accent-dark) !important;
+    border-color: var(--ucb-admin-accent-dark) !important;
+    color: #ffffff !important;
+}
