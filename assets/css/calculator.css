@@ -1,34 +1,34 @@
-.ucb-calculator {
+.shancb-calculator {
     width: 100%;
-    max-width: var(--ucb-max-width, 720px);
-    background: var(--ucb-bg, #ffffff);
+    max-width: var(--shancb-max-width, 720px);
+    background: var(--shancb-bg, #ffffff);
     border: 1px solid #e5dfd5;
     border-radius: 10px;
     padding: 24px 28px;
     box-shadow: 0 4px 16px rgba(15, 51, 75, 0.06);
-    color: var(--ucb-heading, #115e59);
+    color: var(--shancb-heading, #115e59);
     font-family: inherit;
     box-sizing: border-box;
     margin: 16px 0;
 }
 
-.ucb-title {
+.shancb-title {
     margin: 0 0 14px !important;
     padding: 0 !important;
     font-size: 1.3em;
     font-weight: 700;
     line-height: 1.25;
-    color: var(--ucb-heading, #115e59);
+    color: var(--shancb-heading, #115e59);
 }
 
-.ucb-table {
+.shancb-table {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.ucb-row {
+.shancb-row {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
@@ -39,71 +39,71 @@
     box-sizing: border-box;
 }
 
-.ucb-row:last-child {
+.shancb-row:last-child {
     border-bottom: none;
 }
 
-.ucb-row.ucb-heading {
+.shancb-row.shancb-heading {
     font-weight: 700;
     font-size: 1.05em;
-    color: var(--ucb-heading, #115e59);
+    color: var(--shancb-heading, #115e59);
     padding: 12px 0 8px;
     margin-top: 4px;
-    border-bottom: 2px solid var(--ucb-accent, #0f766e);
+    border-bottom: 2px solid var(--shancb-accent, #0f766e);
 }
 
-.ucb-col-label {
+.shancb-col-label {
     flex: 1.4 1 220px;
     font-weight: 500;
-    color: var(--ucb-heading, #115e59);
+    color: var(--shancb-heading, #115e59);
 }
 
-.ucb-col-field {
+.shancb-col-field {
     flex: 1 1 180px;
     min-width: 140px;
 }
 
-.ucb-unit {
+.shancb-unit {
     opacity: 0.75;
     font-size: 0.9em;
 }
 
-.ucb-col-label a {
-    color: var(--ucb-accent, #0f766e);
+.shancb-col-label a {
+    color: var(--shancb-accent, #0f766e);
     text-decoration: none;
     font-weight: 600;
 }
 
-.ucb-col-label a:hover {
+.shancb-col-label a:hover {
     text-decoration: underline;
 }
 
-.ucb-input,
-.ucb-output {
+.shancb-input,
+.shancb-output {
     width: 100%;
     padding: 8px 12px;
     border: 1px solid #d9e6f0;
     border-radius: 6px;
     background: #ffffff;
-    color: var(--ucb-heading, #115e59);
+    color: var(--shancb-heading, #115e59);
     font-family: inherit;
     font-size: 0.95em;
     box-sizing: border-box;
 }
 
-.ucb-input:focus {
+.shancb-input:focus {
     outline: none;
-    border-color: var(--ucb-accent, #0f766e);
+    border-color: var(--shancb-accent, #0f766e);
     box-shadow: 0 0 0 3px rgba(43, 109, 154, 0.15);
 }
 
-.ucb-output {
+.shancb-output {
     background: #f2f7fa;
     font-weight: 700;
     cursor: default;
 }
 
-.ucb-actions {
+.shancb-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -111,7 +111,7 @@
     border-bottom: none;
 }
 
-.ucb-calculator .ucb-btn {
+.shancb-calculator .shancb-btn {
     padding: 9px 18px !important;
     border-radius: 6px !important;
     font-family: inherit !important;
@@ -125,30 +125,30 @@
     transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.ucb-calculator .ucb-btn.ucb-btn-primary {
-    background: var(--ucb-btn-bg, var(--ucb-accent, #0f766e)) !important;
-    background-color: var(--ucb-btn-bg, var(--ucb-accent, #0f766e)) !important;
-    color: var(--ucb-btn-text, #ffffff) !important;
-    border-color: var(--ucb-btn-bg, var(--ucb-accent, #0f766e)) !important;
+.shancb-calculator .shancb-btn.shancb-btn-primary {
+    background: var(--shancb-btn-bg, var(--shancb-accent, #0f766e)) !important;
+    background-color: var(--shancb-btn-bg, var(--shancb-accent, #0f766e)) !important;
+    color: var(--shancb-btn-text, #ffffff) !important;
+    border-color: var(--shancb-btn-bg, var(--shancb-accent, #0f766e)) !important;
 }
 
-.ucb-calculator .ucb-btn.ucb-btn-primary:hover {
+.shancb-calculator .shancb-btn.shancb-btn-primary:hover {
     opacity: 0.9;
 }
 
-.ucb-calculator .ucb-btn.ucb-btn-secondary {
-    background: var(--ucb-reset-bg, #f1f5f9) !important;
-    background-color: var(--ucb-reset-bg, #f1f5f9) !important;
-    color: var(--ucb-reset-text, var(--ucb-heading, #115e59)) !important;
+.shancb-calculator .shancb-btn.shancb-btn-secondary {
+    background: var(--shancb-reset-bg, #f1f5f9) !important;
+    background-color: var(--shancb-reset-bg, #f1f5f9) !important;
+    color: var(--shancb-reset-text, var(--shancb-heading, #115e59)) !important;
     border-color: #cbd5e1 !important;
 }
 
-.ucb-calculator .ucb-btn.ucb-btn-secondary:hover {
+.shancb-calculator .shancb-btn.shancb-btn-secondary:hover {
     opacity: 0.88;
 }
 
 @media (max-width: 600px) {
-    .ucb-calculator {
+    .shancb-calculator {
         padding: 16px;
     }
 }

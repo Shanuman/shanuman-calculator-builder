@@ -4,11 +4,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class UCB_Templates {
+class SHANCB_Templates {
 
     public static function init() {
         add_action('admin_notices', array(__CLASS__, 'render_install_notice'));
-        add_action('admin_post_ucb_install_samples', array(__CLASS__, 'handle_install_samples'));
+        add_action('admin_post_shancb_install_samples', array(__CLASS__, 'handle_install_samples'));
     }
 
     /**
@@ -27,9 +27,9 @@ class UCB_Templates {
                         array('type' => 'field', 'key' => 'years',     'label' => 'Loan Term',            'unit' => 'years', 'default' => '30'),
                     ),
                     'outputs' => array(
-                        array('type' => 'output', 'key' => 'monthly_payment', 'label' => 'Monthly Repayment ($)',  'formula' => 'principal * ((rate / 100) / 12) / (1 - pow(1 + (rate / 100) / 12, -(years * 12)))', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'total_repaid',    'label' => 'Total Amount Repaid ($)','formula' => 'monthly_payment * years * 12', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'total_interest',  'label' => 'Total Interest Paid ($)','formula' => 'max(0, total_repaid - principal)', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'monthly_payment', 'label' => 'Monthly Repayment ($)',   'formula' => 'principal * ((rate / 100) / 12) / (1 - pow(1 + (rate / 100) / 12, -(years * 12)))', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'total_repaid',    'label' => 'Total Amount Repaid ($)', 'formula' => 'monthly_payment * years * 12', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'total_interest',  'label' => 'Total Interest Paid ($)', 'formula' => 'max(0, total_repaid - principal)', 'url' => '', 'decimals' => 2),
                     ),
                     'controls' => array(
                         'show_update'  => true,
@@ -58,9 +58,9 @@ class UCB_Templates {
                         array('type' => 'field', 'key' => 'years',     'label' => 'Investment Period',    'unit' => 'years', 'default' => '10'),
                     ),
                     'outputs' => array(
-                        array('type' => 'output', 'key' => 'total_contrib', 'label' => 'Total Contributed ($)',    'formula' => 'initial + (monthly * 12 * years)', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'final_balance', 'label' => 'Projected Balance ($)',    'formula' => 'initial * pow(1 + (rate / 100) / 12, 12 * years) + monthly * ((pow(1 + (rate / 100) / 12, 12 * years) - 1) / ((rate / 100) / 12))', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'interest_gain', 'label' => 'Total Interest Earned ($)','formula' => 'max(0, final_balance - total_contrib)', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'total_contrib', 'label' => 'Total Contributed ($)',     'formula' => 'initial + (monthly * 12 * years)', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'final_balance', 'label' => 'Projected Balance ($)',     'formula' => 'initial * pow(1 + (rate / 100) / 12, 12 * years) + monthly * ((pow(1 + (rate / 100) / 12, 12 * years) - 1) / ((rate / 100) / 12))', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'interest_gain', 'label' => 'Total Interest Earned ($)', 'formula' => 'max(0, final_balance - total_contrib)', 'url' => '', 'decimals' => 2),
                     ),
                     'controls' => array(
                         'show_update'  => true,
@@ -87,10 +87,10 @@ class UCB_Templates {
                         array('type' => 'field', 'key' => 'tax_rate', 'label' => 'Tax Rate', 'unit' => '%', 'default' => '10'),
                     ),
                     'outputs' => array(
-                        array('type' => 'output', 'key' => 'tax_added',      'label' => 'Tax to Add ($)',               'formula' => 'amount * (tax_rate / 100)', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'gross_total',    'label' => 'Total Including Tax ($)',      'formula' => 'amount + tax_added', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'tax_included',   'label' => 'Tax Component if Inc. Tax ($)','formula' => 'amount - (amount / (1 + (tax_rate / 100)))', 'url' => '', 'decimals' => 2),
-                        array('type' => 'output', 'key' => 'net_ex_tax',     'label' => 'Net Price Excluding Tax ($)',  'formula' => 'amount / (1 + (tax_rate / 100))', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'tax_added',    'label' => 'Tax to Add ($)',                'formula' => 'amount * (tax_rate / 100)', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'gross_total',  'label' => 'Total Including Tax ($)',       'formula' => 'amount + tax_added', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'tax_included', 'label' => 'Tax Component if Inc. Tax ($)', 'formula' => 'amount - (amount / (1 + (tax_rate / 100)))', 'url' => '', 'decimals' => 2),
+                        array('type' => 'output', 'key' => 'net_ex_tax',   'label' => 'Net Price Excluding Tax ($)',   'formula' => 'amount / (1 + (tax_rate / 100))', 'url' => '', 'decimals' => 2),
                     ),
                     'controls' => array(
                         'show_update'  => true,
@@ -181,9 +181,9 @@ class UCB_Templates {
                         array('type' => 'field', 'key' => 'height_cm', 'label' => 'Height',      'unit' => 'cm', 'default' => '175'),
                     ),
                     'outputs' => array(
-                        array('type' => 'output', 'key' => 'bmi',         'label' => 'Body Mass Index (BMI)',      'formula' => 'weight_kg / pow(height_cm / 100, 2)',     'url' => '', 'decimals' => 1),
-                        array('type' => 'output', 'key' => 'healthy_min', 'label' => 'Healthy Weight Min (kg)',    'formula' => '18.5 * pow(height_cm / 100, 2)',          'url' => '', 'decimals' => 1),
-                        array('type' => 'output', 'key' => 'healthy_max', 'label' => 'Healthy Weight Max (kg)',    'formula' => '24.9 * pow(height_cm / 100, 2)',          'url' => '', 'decimals' => 1),
+                        array('type' => 'output', 'key' => 'bmi',         'label' => 'Body Mass Index (BMI)',   'formula' => 'weight_kg / pow(height_cm / 100, 2)', 'url' => '', 'decimals' => 1),
+                        array('type' => 'output', 'key' => 'healthy_min', 'label' => 'Healthy Weight Min (kg)', 'formula' => '18.5 * pow(height_cm / 100, 2)',      'url' => '', 'decimals' => 1),
+                        array('type' => 'output', 'key' => 'healthy_max', 'label' => 'Healthy Weight Max (kg)', 'formula' => '24.9 * pow(height_cm / 100, 2)',      'url' => '', 'decimals' => 1),
                     ),
                     'controls' => array(
                         'show_update'  => true,
@@ -206,7 +206,7 @@ class UCB_Templates {
     public static function find_installed_id($title) {
         $needle = trim(html_entity_decode((string) $title, ENT_QUOTES, 'UTF-8'));
         $posts  = get_posts(array(
-            'post_type'      => UCB_CPT::POST_TYPE,
+            'post_type'      => SHANCB_CPT::POST_TYPE,
             'posts_per_page' => 200,
             'post_status'    => array('publish', 'draft', 'pending', 'private'),
         ));
@@ -226,12 +226,12 @@ class UCB_Templates {
                 continue;
             }
             $post_id = wp_insert_post(array(
-                'post_type'   => UCB_CPT::POST_TYPE,
+                'post_type'   => SHANCB_CPT::POST_TYPE,
                 'post_title'  => $sample['title'],
                 'post_status' => 'publish',
             ));
             if ($post_id && !is_wp_error($post_id)) {
-                update_post_meta($post_id, UCB_CPT::META_KEY, $sample['config']);
+                update_post_meta($post_id, SHANCB_CPT::META_KEY, $sample['config']);
                 $created++;
             }
         }
@@ -239,9 +239,9 @@ class UCB_Templates {
     }
 
     public static function on_activate() {
-        UCB_CPT::register_post_type();
+        SHANCB_CPT::register_post_type();
         $existing = get_posts(array(
-            'post_type'      => UCB_CPT::POST_TYPE,
+            'post_type'      => SHANCB_CPT::POST_TYPE,
             'posts_per_page' => 1,
             'post_status'    => 'any',
             'fields'         => 'ids',
@@ -253,23 +253,23 @@ class UCB_Templates {
 
     public static function render_install_notice() {
         $screen = get_current_screen();
-        if (!$screen || $screen->post_type !== UCB_CPT::POST_TYPE || $screen->base !== 'edit') {
+        if (!$screen || $screen->post_type !== SHANCB_CPT::POST_TYPE || $screen->base !== 'edit') {
             return;
         }
-        $url = wp_nonce_url(admin_url('admin-post.php?action=ucb_install_samples'), 'ucb_install_samples');
+        $url = wp_nonce_url(admin_url('admin-post.php?action=shancb_install_samples'), 'shancb_install_samples');
         echo '<div class="notice notice-info is-dismissible"><p>';
-        echo '<strong>Shanuman Calculator Builder:</strong> ';
-        echo esc_html__('Want starter templates? ', 'shanuman-calculator-builder');
-        echo '<a href="' . esc_url($url) . '" class="button button-secondary" style="margin-left:8px;">' . esc_html__('Install 6 Starter Calculators', 'shanuman-calculator-builder') . '</a>';
+        echo '<strong>' . esc_html__('Shanuman Calculator Builder:', 'shanuman-calculator-builder') . '</strong> ';
+        echo esc_html__('Want starter templates?', 'shanuman-calculator-builder') . ' ';
+        echo '<a href="' . esc_url($url) . '" class="button button-secondary shancb-notice-btn">' . esc_html__('Install 6 Starter Calculators', 'shanuman-calculator-builder') . '</a>';
         echo '</p></div>';
     }
 
     public static function handle_install_samples() {
-        if (!current_user_can('edit_posts') || !check_admin_referer('ucb_install_samples')) {
+        if (!current_user_can('edit_posts') || !check_admin_referer('shancb_install_samples')) {
             wp_die(esc_html__('Unauthorized request.', 'shanuman-calculator-builder'));
         }
         self::install_samples();
-        wp_safe_redirect(admin_url('edit.php?post_type=' . UCB_CPT::POST_TYPE));
+        wp_safe_redirect(admin_url('edit.php?post_type=' . SHANCB_CPT::POST_TYPE));
         exit;
     }
 }

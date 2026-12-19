@@ -151,7 +151,7 @@
     }
 
     function hasDollarInput(container) {
-        var units = container.querySelectorAll('.ucb-unit');
+        var units = container.querySelectorAll('.shancb-unit');
         for (var i = 0; i < units.length; i++) {
             if (/\$|\b(?:dollar|dollars|aud|usd|nzd|cad)\b/i.test(units[i].textContent || '')) {
                 return true;
@@ -161,8 +161,8 @@
     }
 
     function isDollarOutput(output, containerHasDollar) {
-        var row = output.closest('.ucb-row');
-        var labelEl = row ? row.querySelector('.ucb-col-label') : null;
+        var row = output.closest('.shancb-row');
+        var labelEl = row ? row.querySelector('.shancb-col-label') : null;
         var labelText = labelEl ? (labelEl.textContent || '') : '';
         if (/\$|\b(?:dollar|dollars|aud|usd|nzd|cad|sgd|hkd)\b/i.test(labelText)) {
             return true;
@@ -182,7 +182,7 @@
     }
 
     function formatCurrencyInput(input) {
-        if (!input || input.getAttribute('data-ucb-currency') !== '1') {
+        if (!input || input.getAttribute('data-shancb-currency') !== '1') {
             return;
         }
         var val = String(input.value || '');
@@ -227,17 +227,17 @@
     function recalc(container) {
         var vars = {};
         var dollarCalc = hasDollarInput(container);
-        container.querySelectorAll('.ucb-input').forEach(function (input) {
-            var key = input.getAttribute('data-ucb-key');
+        container.querySelectorAll('.shancb-input').forEach(function (input) {
+            var key = input.getAttribute('data-shancb-key');
             if (key) {
                 vars[key] = parseNumeric(input.value);
             }
         });
 
-        container.querySelectorAll('.ucb-output').forEach(function (output) {
-            var key      = output.getAttribute('data-ucb-key');
-            var formula  = output.getAttribute('data-ucb-formula') || '0';
-            var decimals = parseInt(output.getAttribute('data-ucb-decimals'), 10);
+        container.querySelectorAll('.shancb-output').forEach(function (output) {
+            var key      = output.getAttribute('data-shancb-key');
+            var formula  = output.getAttribute('data-shancb-formula') || '0';
+            var decimals = parseInt(output.getAttribute('data-shancb-decimals'), 10);
             if (isNaN(decimals)) decimals = 2;
 
             var value = evaluateFormula(formula, vars);
@@ -250,9 +250,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.ucb-calculator').forEach(function (container) {
-            container.querySelectorAll('.ucb-input').forEach(function (input) {
-                if (input.getAttribute('data-ucb-currency') === '1') {
+        document.querySelectorAll('.shancb-calculator').forEach(function (container) {
+            container.querySelectorAll('.shancb-input').forEach(function (input) {
+                if (input.getAttribute('data-shancb-currency') === '1') {
                     formatCurrencyInput(input);
                     input.addEventListener('input', function () {
                         formatCurrencyInput(input);
@@ -268,19 +268,19 @@
                 }
             });
 
-            var updateBtn = container.querySelector('.ucb-btn-update');
+            var updateBtn = container.querySelector('.shancb-btn-update');
             if (updateBtn) {
                 updateBtn.addEventListener('click', function () {
-                    container.querySelectorAll('.ucb-input[data-ucb-currency="1"]').forEach(formatCurrencyInput);
+                    container.querySelectorAll('.shancb-input[data-shancb-currency="1"]').forEach(formatCurrencyInput);
                     recalc(container);
                 });
             }
 
-            var resetBtn = container.querySelector('.ucb-btn-reset');
+            var resetBtn = container.querySelector('.shancb-btn-reset');
             if (resetBtn) {
                 resetBtn.addEventListener('click', function () {
-                    container.querySelectorAll('.ucb-input').forEach(function (input) {
-                        var def = input.getAttribute('data-ucb-default');
+                    container.querySelectorAll('.shancb-input').forEach(function (input) {
+                        var def = input.getAttribute('data-shancb-default');
                         input.value = def !== null ? def : '0';
                         formatCurrencyInput(input);
                     });
